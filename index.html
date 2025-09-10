@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AR Thanks – 3D Text</title>
+  <style>
+    body { margin:0; background:#0b0b0c; color:#eaeaea; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    header { padding: 16px; text-align:center; }
+    model-viewer {
+      width: 100vw; height: calc(100vh - 64px);
+      background: transparent;
+    }
+    .hint { position: fixed; bottom: 12px; left: 0; right: 0; text-align:center; opacity:.8; font-size:14px; }
+    a { color: #8fd0ff; }
+  </style>
+  <!-- model-viewer -->
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+</head>
+<body>
+  <header>
+    <strong>Point your phone at a surface and tap AR</strong>
+  </header>
+  <model-viewer
+      id="mv"
+      src="./thanks.glb"
+      ar
+      ar-modes="webxr scene-viewer"
+      ar-scale="fixed"
+      camera-controls
+      disable-tap
+      exposure="1.0"
+      shadow-intensity="0"
+      environment-image="neutral">
+    <button slot="ar-button" style="position:absolute;left:50%;transform:translateX(-50%);top:12px;padding:12px 16px;border-radius:12px;border:none;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.3);">View in AR</button>
+    <div class="hint">If AR doesn't start, your device may require Chrome + ARCore (Android) or WebXR support.</div>
+  </model-viewer>
+</body>
+</html>
